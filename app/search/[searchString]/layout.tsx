@@ -14,14 +14,14 @@ export default async function RootLayout({
   children: React.ReactNode;
 }> &
   Param) {
-    const { searchString } =  await params;
-    console.log(searchString);
+    const { searchString } =  await params
+    const decodedSearchString = decodeURI(searchString)
   return (
     <div
     className="flex flex-col items-center justify-center gap-10
     w-full min-h-screen">
       <Header />
-      <SearchBar value={searchString} />
+      <SearchBar value={decodedSearchString} />
       <div 
       className="w-full min-h-screen">{children}</div>
     </div>
