@@ -11,18 +11,31 @@ const SearchBar = ({value}: { value?: string }) => {
   }, [])
   return (
     <div
-      className="flex justify-center items-center gap-1 sm:gap-5 border border-black p-2 rounded-full max-w-[90vw]">
+      className="flex justify-center items-center gap-1 sm:gap-5 border border-black dark:border-slate-200 p-2 rounded-full max-w-[90vw]">
+
+        {/* the standard google G is probably an svg. To be implemented */}
         <div className="flex items-center justify-center w-5">
-          <img src="/assets/icons/search.svg" alt="" />
+          <p className="text-blue-500">G</p>
         </div>
+
         <input type="text" value={searchTerm} onChange={(e) => handleChange(e.target.value)}
-        className="w-[70vw] sm:w-[60vw] max-w-[450px] outline-none font-semibold font-sans" />
-        <button className="flex items-center justify-center w-5">
-          <img src="/assets/icons/mike.svg" alt="" />
-        </button>
+        className="w-[70vw] sm:w-[60vw] max-w-[450px] outline-none font-semibold font-sans dark:bg-background dark:text-white" />
+        { searchTerm ? (
+          <button className="flex items-center justify-center w-5 font">
+            {/* this search icon should be replaced with a dark mode neutral one */}
+            <img src="/assets/icons/search.svg" alt="" />
+          </button>
+        ) : 
+        (
+          <button className="flex items-center justify-center w-5">
+            <img src="/assets/icons/mike.svg" alt="" />
+          </button>
+        )}
         <button className="flex items-center justify-center w-5">
           <img src="/assets/icons/camera.svg" alt="" />
         </button>
+        
+        
     </div>
   )
 }
