@@ -1,7 +1,7 @@
 const Header = () => {
   return (
     <h1 
-      className="text-4xl sm:text-8xl ">
+      className="text-4xl sm:text-6xl md:text-8xl mt-4">
         {[
           { color: "text-blue-500", text: "G" },
           { color: "text-red-500", text: "O" },
